@@ -284,11 +284,20 @@ public class Utility {
         }
 
         String[] versionArray = version.split("\\.");
-        int[] versionNumbers = new int[versionArray.length];
+        // Paper 26.3 reports a version like "26.3.build.273-stable";
+        // parse only the leading numeric components instead of
+        // rejecting the whole version as invalid.
+        java.util.ArrayList<Integer> parsed = new java.util.ArrayList<Integer>();
         for ( int i=0; i<versionArray.length; i++ ) {
             if ( !versionArray[i].matches("[0-9]+") )
-                return false;
-            versionNumbers[i] = Integer.parseInt(versionArray[i]);
+                break;
+            parsed.add(Integer.parseInt(versionArray[i]));
+        }
+        if ( parsed.size() == 0 )
+            return false;
+        int[] versionNumbers = new int[parsed.size()];
+        for ( int i=0; i<parsed.size(); i++ ) {
+            versionNumbers[i] = parsed.get(i);
         }
 
         String[] borderArray = border.split("\\.");
@@ -387,13 +396,8 @@ public class Utility {
      * @param player プレイヤー
      * @return 手に持っているアイテム
      */
-    @SuppressWarnings("deprecation")
     public static ItemStack getItemInHand(Player player) {
-        if ( isCB19orLater() ) {
-            return player.getInventory().getItemInMainHand();
-        } else {
-            return player.getItemInHand();
-        }
+        return player.getInventory().getItemInMainHand();
     }
 
     /**
@@ -401,12 +405,29 @@ public class Utility {
      * @param player プレイヤー
      * @param item アイテム
      */
-    @SuppressWarnings("deprecation")
     public static void setItemInHand(Player player, ItemStack item) {
-        if ( isCB19orLater() ) {
-            player.getInventory().setItemInMainHand(item);
-        } else {
-            player.setItemInHand(item);
-        }
+        player.getInventory().setItemInMainHand(item);
+    }
+
+    /**
+     * プレイヤーにタイトルを表示する
+     * @param player プレイヤー
+     * @param text テキスト（改行でタイトルとサブタイトルに分かれる）
+     * @param fadein フェードイン時間（ticks）
+     * @param duration 表示時間（ticks）
+     * @param fadeout フェードアウト時間（ticks）
+     */
+    public static void displayTitle(
+            Player player, String text, int fadein, int duration, int fadeout) {
+        // Paper 1.21.1 port: MessagingUtility's TitleDisplayComponent sent
+        // PacketPlayOutTitle via versioned NMS reflection, which no longer
+        // exists (it threw ArrayIndexOutOfBoundsException on game start).
+        // Use the Bukkit title API instead, keeping the original
+        // title/subtitle split on the first newline.
+        if ( player == null ) return;
+        String[] temp = (text == null ? "" : text).split("\n", -1);
+        String title = replaceColorCode(temp[0]);
+        String subtitle = temp.length >= 2 ? replaceColorCode(temp[1]) : null;
+        player.sendTitle(title, subtitle, fadein, duration, fadeout);
     }
 }

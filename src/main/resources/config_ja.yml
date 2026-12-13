@@ -33,8 +33,8 @@ betRewardType: NONE
 # 掛けアイテム、報酬アイテムの設定
 versusBetItem: DIAMOND
 versusRewardItem: DIAMOND-2
-easyBetItem: WOOD-2
-easyRewardItem: WOOD-5
+easyBetItem: OAK_LOG-2
+easyRewardItem: OAK_LOG-5
 normalBetItem: IRON_INGOT-2
 normalRewardItem: IRON_INGOT-5
 hardBetItem: DIAMOND-2

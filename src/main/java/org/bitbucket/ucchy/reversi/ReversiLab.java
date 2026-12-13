@@ -106,6 +106,10 @@ public class ReversiLab extends JavaPlugin {
     public void onDisable() {
 
         // ゲーム中のセッションがある場合、全てキャンセルする
+        // (onEnableの途中で無効化された場合はマネージャが未生成のためガードする)
+        if ( gameSessionManager == null ) {
+            return;
+        }
         ArrayList<GameSession> sessions = new ArrayList<GameSession>(gameSessionManager.getAllSessions());
         for ( GameSession session : sessions ) {
             if ( !session.isEnd() ) {

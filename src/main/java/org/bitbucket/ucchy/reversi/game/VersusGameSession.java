@@ -21,7 +21,6 @@ import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 
-import com.github.ucchyocean.messaging.TitleDisplayComponent;
 import com.github.ucchyocean.messaging.tellraw.ClickEventType;
 import com.github.ucchyocean.messaging.tellraw.MessageComponent;
 import com.github.ucchyocean.messaging.tellraw.MessageParts;
@@ -209,10 +208,10 @@ public class VersusGameSession extends GameSession {
 
         // メッセージを表示
         if ( player != null && player.isOnline() ) {
-            TitleDisplayComponent.display(player, Messages.get("InformationYourTurn"), 10, 50, 20);
+            Utility.displayTitle(player, Messages.get("InformationYourTurn"), 10, 50, 20);
         }
         if ( other != null && other.isOnline() ) {
-            TitleDisplayComponent.display(other, Messages.get("InformationOtherTurn"), 10, 50, 20);
+            Utility.displayTitle(other, Messages.get("InformationOtherTurn"), 10, 50, 20);
         }
 
         this.turn = (piece == Piece.BLACK) ? GameSessionTurn.BLACK : GameSessionTurn.WHITE;

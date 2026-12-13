@@ -25,7 +25,6 @@ import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 
-import com.github.ucchyocean.messaging.TitleDisplayComponent;
 
 /**
  * CPU戦のゲームセッション
@@ -179,7 +178,7 @@ public class SingleGameSession extends GameSession {
 
         // メッセージを表示
         if ( isPlayerTurn ) {
-            TitleDisplayComponent.display(owner, Messages.get("InformationYourTurn"), 10, 50, 20);
+            Utility.displayTitle(owner, Messages.get("InformationYourTurn"), 10, 50, 20);
         }
 
         this.turn = (piece == Piece.BLACK) ? GameSessionTurn.BLACK : GameSessionTurn.WHITE;
